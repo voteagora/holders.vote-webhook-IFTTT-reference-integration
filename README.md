@@ -17,6 +17,9 @@ or another consumer-owned action.
 4. When `score >= HV_THRESHOLD`, the worker posts the title and canonical URL to X once.
 5. Startup and periodic reconciliation recover events missed while the consumer was offline.
 
+This workflow could avoid `HV_API_KEY` by calculating net score from received vote events, at
+the cost of persisting state and handling missed, duplicate, or out-of-order deliveries.
+
 To build a different IFTTT workflow, keep the signed-webhook and authoritative-read pattern and
 replace the threshold/action in [`worker.go`](./worker.go).
 
